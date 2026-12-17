@@ -227,7 +227,7 @@ window.SITE_DATA = {
       }
     },
     {
-      "model": "GLM 5.3",
+      "model": "GLM-5.3-Flash",
       "isOurs": false,
       "tier": "proprietary",
       "vendor": "glm",
@@ -1104,7 +1104,7 @@ window.SITE_DATA = {
         "glmMean": 78.0
       },
       {
-        "model": "GLM 5.3",
+        "model": "GLM-5.3-Flash",
         "isOurs": false,
         "n": 82,
         "dsApproval": 96.3,

@@ -227,7 +227,7 @@
       }
     },
     {
-      "model": "GLM 5.3",
+      "model": "GLM-5.3-Flash",
       "isOurs": false,
       "tier": "proprietary",
       "vendor": "glm",
@@ -1104,7 +1104,7 @@
         "glmMean": 78.0
       },
       {
-        "model": "GLM 5.3",
+        "model": "GLM-5.3-Flash",
         "isOurs": false,
         "n": 82,
         "dsApproval": 96.3,
