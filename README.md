@@ -7,7 +7,7 @@
   <a href="https://huggingface.co/spaces/easylearning/LAM-MathDiag-Demo"><img src="https://img.shields.io/badge/Live_Demo-Playground-0F766E?style=for-the-badge&logo=huggingface&logoColor=white" alt="Live Demo"/></a>
 </p>
 
-**Authors:** Hao Wu, Zhenhong Zhou, Zherui Li, Tianlong Xu, Jing Liang, Xing Fan, Qingsong Wen<sup>†</sup>  
+**Authors:** Hao Wu, Zhenhong Zhou, Zherui Li, Tianlong Xu, Haoyang Li, Xing Fan, Qingsong Wen<sup>†</sup>  
 **Affiliation:** Squirrel Ai Learning
 
 ---
@@ -38,7 +38,7 @@
 ```bibtex
 @article{wu2026lammathdiag,
   title   = {LAM-MathDiag: A Large Multimodal Model for Evidence-Grounded Error Diagnosis in Math Education},
-  author  = {Wu, Hao and Zhou, Zhenhong and Li, Zherui and Xu, Tianlong and Liang, Jing and Fan, Xing and Wen, Qingsong},
+  author  = {Wu, Hao and Zhou, Zhenhong and Li, Zherui and Xu, Tianlong and Li, Haoyang and Fan, Xing and Wen, Qingsong},
   journal = {Squirrel Ai Learning Technical Report},
   year    = {2026}
 }
