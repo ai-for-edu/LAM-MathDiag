@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAM-MathDiag — Evidence-Grounded Mathematical Error Diagnosis | Squirrel Ai Learning</title>
+  <meta name="description" content="LAM-MathDiag: A large multimodal model for evidence-grounded error diagnosis in math education by Squirrel Ai Learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Minimal Frosted Sticky Header -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-link" aria-label="Squirrel Ai Learning Home">
+        <img src="assets/squirrel-logo.png" alt="Squirrel Ai Learning" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-tag">LAM-MathDiag</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#performance" data-nav="performance">Benchmarks</a>
+        <a href="#cases" data-nav="cases">Cases</a>
+        <a href="#rubric" data-nav="rubric">PRECDU</a>
+        <a href="#training" data-nav="training">Training</a>
+        <a href="#citation" data-nav="citation">Citation</a>
+        <a href="https://huggingface.co/spaces/easylearning/LAM-MathDiag-Demo" target="_blank" rel="noopener" class="nav-cta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Live Demo</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 8.5L8.5 3.5M8.5 3.5H4.25M8.5 3.5V7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <!-- Flagship Atmospheric Hero -->
+  <section id="top" class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-container">
+      <div class="hero-inner">
+        <div class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>Squirrel Ai Learning</span>
+          <span class="kicker-sep">·</span>
+          <span>Technical Report &amp; Open Release</span>
+          <span class="kicker-sep">·</span>
+          <span>Dec 2026</span>
+        </div>
+
+        <h1 id="hero-title">
+          <span class="title-accent">LAM-MathDiag</span><br />
+          Evidence-Grounded Mathematical Error Diagnosis
+        </h1>
+
+        <p class="hero-lead">
+          A specialized 27B multimodal reasoning model built on Qwen3.8-27B to read authentic student handwriting, isolate the first root-cause error, and deliver revision-oriented guidance — outperforming frontier proprietary models on real classroom diagnosis.
+        </p>
+
+        <div class="hero-authors" aria-label="Authors">
+          <span>Hao Wu</span><span class="sep">·</span>
+          <span>Zhenhong Zhou</span><span class="sep">·</span>
+          <span>Zherui Li</span><span class="sep">·</span>
+          <span>Tianlong Xu</span><span class="sep">·</span>
+          <span>Jing Liang</span><span class="sep">·</span>
+          <span>Xing Fan</span><span class="sep">·</span>
+          <span>Qingsong Wen<sup>†</sup></span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="https://huggingface.co/spaces/easylearning/LAM-MathDiag-Demo" target="_blank" rel="noopener" class="btn-pill primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg>
+            <span>Try Live Demo</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://huggingface.co/easylearning/LAM-MathDiag" target="_blank" rel="noopener" class="btn-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 22V12" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span>Model Weights</span>
+          </a>
+          <a href="./LAM-MathDiag_Technical_Report.pdf" target="_blank" rel="noopener" class="btn-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2v6h6M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Technical Report</span>
+          </a>
+          <a href="#cases" class="btn-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><path d="M21 15l-5-5L5 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Explore Cases</span>
+          </a>
+          <a href="#citation" class="btn-pill subtle">
+            <span>Cite Report</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Architectural Four-Column Metric Bar -->
+      <div class="metric-strip">
+        <div class="metric-item">
+          <div class="metric-label">Flagship Sweep</div>
+          <div class="metric-num brand">#1 Overall</div>
+          <div class="metric-cap">Top rank across all four flagship benchmark views under dual judges</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Handwritten Work</div>
+          <div class="metric-num">+8.9 pts</div>
+          <div class="metric-cap">Ahead of every frontier model on authentic DrawEduMath scratchpads</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Evaluation Scale</div>
+          <div class="metric-num">8,718</div>
+          <div class="metric-cap">Multimodal &amp; text diagnostic problems across six K–12 to college suites</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-label">Expert Verification</div>
+          <div class="metric-num brand">100%</div>
+          <div class="metric-cap">Inter-judge human audit agreement on LAM-MathDiag across 2,460 reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Flagship Performance Spotlight -->
+  <section id="performance" class="section tinted">
+    <div class="container">
+      <div class="sec-header">
+        <div>
+          <div class="sec-eyebrow">Benchmark Dominance</div>
+          <h2 class="sec-title">Leading the Frontier on Real Diagnosis</h2>
+          <p class="sec-sub">
+            Outperforming proprietary frontier models on authentic handwritten work and surpassing every open-source baseline by more than 20 points.
+          </p>
+        </div>
+        <div class="judge-switch" id="judge-toggle" role="tablist" aria-label="Judge Selector">
+          <button class="judge-btn active" data-judge="glm" role="tab" aria-selected="true">GLM-5.3-Flash Judge</button>
+          <button class="judge-btn" data-judge="deepseek" role="tab" aria-selected="false">DeepSeek-V4.1-Flash Judge</button>
+        </div>
+      </div>
+
+      <!-- Airy 2x2 Spotlight Grid -->
+      <div class="spotlight-2x2" id="spotlight-grid"></div>
+
+      <!-- Collapsible Full 18-Model Breakdown & 6-Dimension Radar -->
+      <div class="expand-wrap">
+        <div class="expand-actions">
+          <button class="ghost-toggle" id="toggle-full-table" aria-expanded="false">
+            <span>Explore full 18-model leaderboard</span>
+            <span class="toggle-icon" id="table-chevron">↓</span>
+          </button>
+          <button class="ghost-toggle" id="toggle-radar-fig" aria-expanded="false">
+            <span>PRECDU 6-dimension radar</span>
+            <span class="toggle-icon" id="radar-chevron">↓</span>
+          </button>
+        </div>
+
+        <div class="full-table-drawer" id="radar-fig-drawer">
+          <div class="drawer-fig-frame" data-lightbox="assets/figures/precdu_radar.png" title="Click to inspect full resolution">
+            <img src="assets/figures/precdu_radar.png" alt="PRECDU Six-Dimension Radar Breakdown across 18 models" />
+            <div class="training-fig-caption">
+              <span>PRECDU six-dimension breakdown (n = 8,718): LAM-MathDiag leads 4 of 6 dimensions under GLM-5.3-Flash (C 94.4, E 84.4, R 53.5, P 90.4).</span>
+              <span class="training-zoom-pill">Full resolution ↗</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="full-table-drawer" id="full-table-drawer">
+          <div class="table-toolbar">
+            <span class="table-hint">Click any column header to sort · Best in <strong>bold</strong>, runner-up <u>underlined</u></span>
+            <span class="table-judge-pill" id="table-judge-label">GLM-5.3-Flash Judge</span>
+          </div>
+          <div class="table-wrap">
+            <table class="clean-table" id="leaderboard-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Case Gallery -->
+  <section id="cases" class="section">
+    <div class="container">
+      <div class="sec-header centered">
+        <div class="sec-eyebrow">Interactive Case Gallery</div>
+        <h2 class="sec-title">Inside Real Student Mistakes</h2>
+        <p class="sec-sub">
+          Click any classroom submission to inspect the original handwritten scratchpad, causal five-field diagnosis, and PRECDU audit side by side.
+        </p>
+      </div>
+
+      <div class="filter-row" id="case-bench-filters"></div>
+      <div class="case-pipeline-note">
+        <button class="inline-fig-link" data-lightbox="assets/figures/mathtrace_construction.png">
+          <span>Inspect MathTrace (1,419 multimodal cases) curation pipeline</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <div class="case-gallery" id="case-grid"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: Interactive PRECDU Standard -->
+  <section id="rubric" class="section tinted">
+    <div class="container">
+      <div class="sec-header centered">
+        <div class="sec-eyebrow">The PRECDU Standard</div>
+        <h2 class="sec-title">Beyond Getting the Answer Right</h2>
+        <p class="sec-sub">
+          Six sequential teaching dimensions and eighteen verifiable criteria separate bare solutions from feedback that genuinely helps students recover.
+        </p>
+      </div>
+
+      <div class="rubric-layout">
+        <div class="wheel-stage">
+          <svg id="precdu-wheel" class="wheel-svg" viewBox="-215 -215 430 430" role="img" aria-label="Interactive PRECDU Rubric Wheel"></svg>
+          <div class="wheel-note">Click any ring segment to inspect its anchor and verification gates</div>
+          <button class="wheel-overview-btn" data-lightbox="assets/figures/precdu_overview.png">
+            <span>View full PRECDU rubric diagram</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="rubric-detail-card" id="rubric-inspector"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Post-Training Architecture & Human-Verified Trust -->
+  <section id="training" class="section">
+    <div class="container">
+      <div class="sec-header centered">
+        <div class="sec-eyebrow">Post-Training Architecture</div>
+        <h2 class="sec-title">How LAM-MathDiag Learns to Teach</h2>
+        <p class="sec-sub">
+          Three coupled post-training engines align visual handwriting grounding, evidence-gated pedagogical RL, and symbol-verified self-improvement — deployed standalone with zero test-time tool overhead.
+        </p>
+      </div>
+
+      <!-- Interactive Training Mechanism Selector -->
+      <div class="training-tabs" id="training-tabs" role="tablist" aria-label="Training Mechanisms"></div>
+
+      <!-- Active Training Architecture Showcase Card -->
+      <div class="training-stage" id="training-stage"></div>
+
+      <!-- Signature Dark Executive Expert Audit Card -->
+      <div class="trust-banner">
+        <div class="trust-glow" aria-hidden="true"></div>
+        <div class="trust-top">
+          <div>
+            <div class="trust-eyebrow">Independent Human Validation</div>
+            <h3>Verified by Human Experts</h3>
+            <p>Audited across 2,460 independent human–judge reviews spanning 41 mathematical error categories, confirming near-perfect cross-judge rank consistency and zero judge bias.</p>
+          </div>
+          <button class="ghost-toggle dark" id="toggle-audit-charts" aria-expanded="false">
+            <span>Inspect alignment plots</span>
+            <span class="toggle-icon" id="audit-chevron">↓</span>
+          </button>
+        </div>
+
+        <div class="trust-nums">
+          <div class="trust-stat-card">
+            <div class="trust-stat-val accent">96.1%</div>
+            <div class="trust-stat-lbl">Human approval (DeepSeek Judge)</div>
+          </div>
+          <div class="trust-stat-card">
+            <div class="trust-stat-val">95.2%</div>
+            <div class="trust-stat-lbl">Human approval (GLM Judge)</div>
+          </div>
+          <div class="trust-stat-card">
+            <div class="trust-stat-val">r = 0.995</div>
+            <div class="trust-stat-lbl">Cross-judge model correlation</div>
+          </div>
+          <div class="trust-stat-card">
+            <div class="trust-stat-val accent">100.0%</div>
+            <div class="trust-stat-lbl">Judge agreement on LAM-MathDiag</div>
+          </div>
+        </div>
+
+        <div class="audit-charts-drawer single-fig" id="audit-charts-drawer">
+          <div class="audit-chart-box clickable" data-lightbox="assets/figures/human_alignment.png" title="Click to inspect full resolution">
+            <img src="assets/figures/human_alignment.png" alt="Inter-Judge Score Consistency and Human Approval Across 15 Models" style="width:100%;display:block;border-radius:10px;" />
+            <div class="training-fig-caption" style="margin-top:12px;">
+              <span>Paired human–judge audit (n = 1,230 pairs, 2,460 reviews): model-level r = 0.995, joint approval 94.0%, and 100.0% judge agreement on LAM-MathDiag.</span>
+              <span class="training-zoom-pill">Full resolution ↗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Open Release & Live Demo Callout -->
+      <div class="release-callout">
+        <div class="release-copy">
+          <div class="release-eyebrow">Open Weights &amp; Live Playground</div>
+          <h3>Test LAM-MathDiag on Your Own Math Problems</h3>
+          <p>Upload a handwritten student draft in our live Hugging Face Space, or deploy the standalone merged BF16 weights locally with a single <code>vllm serve</code> command.</p>
+        </div>
+        <div class="release-actions">
+          <a href="https://huggingface.co/spaces/easylearning/LAM-MathDiag-Demo" target="_blank" rel="noopener" class="btn-pill primary">
+            <span>Launch Live Demo</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://huggingface.co/easylearning/LAM-MathDiag" target="_blank" rel="noopener" class="btn-pill">
+            <span>Download on Hugging Face</span>
+          </a>
+          <a href="./LAM-MathDiag_Technical_Report.pdf" target="_blank" rel="noopener" class="btn-pill">
+            <span>Read Technical Report</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Citation -->
+  <section id="citation" class="section tinted">
+    <div class="container">
+      <div class="sec-header centered" style="margin-bottom:28px;">
+        <div class="sec-eyebrow">Citation</div>
+        <h2 class="sec-title">Cite This Work</h2>
+        <p class="sec-sub">If you find LAM-MathDiag, MathTrace, or the PRECDU standard useful in your research, please cite our technical report.</p>
+      </div>
+      <div class="bib-shell">
+        <div class="bib-header">
+          <span class="bib-lang">BIBTEX · citation.bib</span>
+          <button class="copy-btn" id="copy-bib">Copy BibTeX</button>
+        </div>
+        <pre id="bibtex-code">@article{wu2026lammathdiag,
+  title   = {LAM-MathDiag: A Large Multimodal Model for Evidence-Grounded Error Diagnosis in Math Education},
+  author  = {Wu, Hao and Zhou, Zhenhong and Li, Zherui and Xu, Tianlong and Liang, Jing and Fan, Xing and Wen, Qingsong},
+  journal = {Squirrel Ai Learning Technical Report},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/squirrel-logo.png" alt="Squirrel Ai Learning" />
+        <span>Squirrel Ai Learning · LAM-MathDiag &amp; PRECDU</span>
+      </div>
+      <div class="footer-links">
+        <a href="./LAM-MathDiag_Technical_Report.pdf" target="_blank" rel="noopener">Technical Report</a>
+        <a href="https://github.com/ai-for-edu/LAM-MathDiag" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/easylearning/LAM-MathDiag" target="_blank" rel="noopener">Hugging Face Model</a>
+        <a href="https://huggingface.co/spaces/easylearning/LAM-MathDiag-Demo" target="_blank" rel="noopener">Live Demo</a>
+        <a href="#performance">Benchmarks</a>
+        <a href="#cases">Case Gallery</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Split-View Case Modal -->
+  <div class="modal-backdrop" id="case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-case-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="modal-kicker"></div>
+          <h3 id="modal-case-title"></h3>
+        </div>
+        <div class="modal-nav">
+          <button class="icon-btn" id="modal-prev">← Prev</button>
+          <button class="icon-btn" id="modal-next">Next →</button>
+          <button class="icon-btn close-btn" id="modal-close" aria-label="Close modal">✕</button>
+        </div>
+      </div>
+      <div class="modal-content">
+        <div class="modal-left" id="modal-left"></div>
+        <div class="modal-right" id="modal-right"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Resolution Lightbox -->
+  <div class="lightbox" id="img-lightbox" aria-label="Enlarged Visual Inspection">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕</button>
+    <img id="lightbox-img" src="" alt="Enlarged figure or handwritten student work" />
+  </div>
+
+  <script src="data/site_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
